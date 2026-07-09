@@ -11,6 +11,43 @@ public class Student {
         score = 0;
     }
 
+    public void changeName(String name) {
+        if (!name.trim().isEmpty()) {
+            this.name = name.trim();
+        }
+    }
+
+    public void addScore(double score) {
+        if (score > 0) {
+            this.score += score;
+        }
+    }
+
+    // TODO: design grading system for Student
+    public String grade()
+    {
+        if (score >= 80) {
+            return "A";
+        } else if (score >= 75 ) {
+            return "B+";
+        } else if (score >= 70) {
+            return "B";
+        } else if (score >= 65 ) {
+            return "C+";
+        } else if (score >= 60) {
+            return "C";
+        } else if (score >= 55 ) {
+            return "D+";
+        } else if (score >= 50) {
+            return "D";
+        }
+        return "F";
+    }
+
+    public boolean isId(String id) {
+        return this.id.equals(id);
+    }
+
     public String getId() {
         return id;
     }
@@ -23,13 +60,13 @@ public class Student {
         return score;
     }
 
-    public void addScore(double score) {
-        this.score _- score > 0 ? score : 0;
-    }
-
-    public String grade() {
-        if (score >= 80) return "A";
-        if (score >= 75) return "B+"; 
-        return "F";
+    @Override
+    public String toString() {
+        return "{" +
+                "id: '" + id + '\'' +
+                ", name: '" + name + '\'' +
+                ", score: " + score +
+                ", grade: " + grade() +
+                '}';
     }
 }
