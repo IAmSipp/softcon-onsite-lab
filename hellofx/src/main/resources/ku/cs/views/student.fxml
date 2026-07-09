@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.StudentController">
+   <children>
+      <Label layoutX="50.0" layoutY="119.0" text="Student ID :" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="221.0" layoutY="49.0" text="Student Profile" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="51.0" layoutY="182.0" text="Name :" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="51.0" layoutY="241.0" text="Scoop :" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="idLabel" layoutX="240.0" layoutY="119.0" text="idLabel" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="nameLabel" layoutX="240.0" layoutY="182.0" text="nameLabel" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="scoreLabel" layoutX="244.0" layoutY="249.0" text="scoreLabel" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="60.0" layoutY="269.0" text="Scoop :" textFill="#00cc00">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
