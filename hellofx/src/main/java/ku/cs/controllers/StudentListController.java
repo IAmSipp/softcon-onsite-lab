@@ -8,8 +8,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import ku.cs.models.Student;
 import ku.cs.models.StudentList;
-import ku.cs.services.FXRouter;
-import ku.cs.services.StudentHardCodeDatasource;
+import ku.cs.services.*;
 
 import java.io.IOException;
 
@@ -38,6 +37,8 @@ public class StudentListController {
     private StudentList studentList;
 
     private Student selectedStudent;
+
+    private Datasource<StudentList> datasource;
 
     @FXML
     public void initialize() {
@@ -91,8 +92,10 @@ public class StudentListController {
     }
 
     private void loadStudentData() {
-        StudentHardCodeDatasource datasource = new StudentHardCodeDatasource();
-
+        // StudentHardCodeDatasource datasource = new StudentHardCodeDatasource();
+        // Datasource<StudentList> datasource = new StudentListHardcodeDatasource();
+        // Datasource<StudentList> datasource = new StudentListFileDatasource("data", "student-list.csv");
+        datasource = new StudentListFileDatasource("data", "student-list.csv");
         studentList = datasource.readData();
     }
 
@@ -109,32 +112,29 @@ public class StudentListController {
         errorLabel.setText("");
     }
 
+    @FXML
     public void onGiveScoreButtonClick() {
-        if (selectedStudent == null) {
-            giveScoreTextField.setText("");
-            clearErrorText();
-            return;
-        }
-
-        String scoreText = giveScoreTextField.getText();
-        String errorMessage = "";
-
-        try {
-            double score = Double.parseDouble(scoreText);
-            studentList.giveScoreToId(selectedStudent.getId(), score);
-
-            showStudentInfo(selectedStudent);
-            studentListView.refresh();
-
-        } catch (NumberFormatException exception) {
-            errorMessage = "Please insert number value";
-            errorLabel.setText(errorMessage);
-        } finally {
-            if (errorMessage.isEmpty()) {
-                giveScoreTextField.setText("");
-                errorLabel.setText("");
+        if (selectedStudent != null) {
+            String scoreText = giveScoreTextField.getText();
+            String errorMessage = "";
+            try {
+                double score = Double.parseDouble(scoreText);
+                studentList.giveScoreToId(selectedStudent.getId(), score);
+                showStudentInfo(selectedStudent);
+                studentListView.refresh();
+                datasource.writeData(studentList);
+            } catch (NumberFormatException e) {
+                errorMessage = "Please insert number value";
+                errorLabel.setText(errorMessage);
+            } finally {
+                if (errorMessage.isEmpty()) {
+                    giveScoreTextField.setText("");
+                    errorLabel.setText("");
+                }
             }
+        } else {
+            giveScoreTextField.setText("");
+            errorLabel.setText("");
         }
-
     }
 }
