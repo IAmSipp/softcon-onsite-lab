@@ -7,4 +7,7 @@ module ku.cs.hellofx {
     exports ku.cs.hellofx;
     opens ku.cs.controllers to javafx.fxml;
     exports ku.cs.controllers;
+
+    exports ku.cs.models;
+    opens ku.cs.models to javafx.base;
 }
